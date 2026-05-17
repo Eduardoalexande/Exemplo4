@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>João Construções - Construção Civil, Carpintaria & Serralheria em Angola</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul-escuro: #0a1628;
+    --azul-royal: #1a3a6b;
+    --azul-medio: #1e4d8c;
+    --azul-vivo: #2563eb;
+    --azul-claro: #60a5fa;
+    --azul-palido: #dbeafe;
+    --branco: #ffffff;
+    --cinza-claro: #f0f4f8;
+    --texto-claro: #cbd5e1;
+    --whatsapp: #25d366;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--azul-escuro);
+    color: var(--branco);
+    overflow-x: hidden;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(96,165,250,0.15);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    transition: background 0.3s;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--azul-vivo), var(--azul-claro));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 900; color: white; letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+  .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .logo-text strong { font-size: 15px; font-weight: 700; color: white; letter-spacing: 0.3px; }
+  .logo-text span { font-size: 10px; font-weight: 400; color: var(--azul-claro); letter-spacing: 1.5px; text-transform: uppercase; }
+  nav ul { list-style: none; display: flex; gap: 28px; align-items: center; }
+  nav ul li a { text-decoration: none; color: var(--texto-claro); font-size: 13px; font-weight: 500; transition: color 0.2s; }
+  nav ul li a:hover { color: var(--azul-claro); }
+  .nav-cta {
+    background: var(--azul-vivo) !important;
+    color: white !important;
+    padding: 8px 18px; border-radius: 8px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: #1d4ed8 !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { width: 24px; height: 2px; background: white; border-radius: 2px; display: block; transition: 0.3s; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; position: relative;
+    display: flex; align-items: center;
+    padding: 70px 5% 0; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(10,22,40,0.97) 0%, rgba(26,58,107,0.85) 55%, rgba(10,22,40,0.92) 100%);
+    z-index: 1;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(37,99,235,0.18) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(96,165,250,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 60% 80%, rgba(30,77,140,0.22) 0%, transparent 50%);
+    z-index: 1;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(96,165,250,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(96,165,250,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 1;
+  }
+  .hero-left {
+    position: relative; z-index: 2;
+    max-width: 620px;
+    animation: fadeUp 0.9s ease both;
+    flex: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(37,99,235,0.2);
+    border: 1px solid rgba(96,165,250,0.3);
+    border-radius: 50px; padding: 6px 16px;
+    font-size: 12px; font-weight: 600; color: var(--azul-claro);
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 24px;
+  }
+  .hero-badge::before { content: '●'; font-size: 7px; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.25} }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 70px); font-weight: 800;
+    line-height: 1.08; margin-bottom: 20px; letter-spacing: -1.5px;
+  }
+  .hero h1 em { color: var(--azul-claro); font-style: normal; }
+  .hero p {
+    font-size: 16px; font-weight: 300; line-height: 1.75;
+    color: var(--texto-claro); max-width: 500px; margin-bottom: 36px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+  .btn-primary {
+    background: var(--azul-vivo); color: white; text-decoration: none;
+    padding: 15px 30px; border-radius: 10px; font-weight: 700; font-size: 14px;
+    display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s;
+    box-shadow: 0 8px 32px rgba(37,99,235,0.4);
+  }
+  .btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); box-shadow: 0 14px 40px rgba(37,99,235,0.55); }
+  .btn-outline {
+    border: 2px solid rgba(96,165,250,0.35); color: var(--azul-claro);
+    text-decoration: none; padding: 13px 26px; border-radius: 10px;
+    font-weight: 600; font-size: 14px;
+    display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s;
+  }
+  .btn-outline:hover { border-color: var(--azul-claro); background: rgba(96,165,250,0.08); }
+  .hero-stats {
+    display: flex; gap: 40px;
+    padding-top: 32px; border-top: 1px solid rgba(96,165,250,0.15);
+  }
+  .stat-num { font-size: 30px; font-weight: 800; line-height: 1; }
+  .stat-num em { color: var(--azul-claro); font-style: normal; }
+  .stat-label { font-size: 11px; color: var(--texto-claro); margin-top: 4px; }
+
+  /* Hero right image mosaic */
+  .hero-right {
+    position: absolute; right: 0; top: 70px; bottom: 0;
+    width: 44%; z-index: 2; overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+  }
+  .hi { overflow: hidden; position: relative; }
+  .hi:first-child { grid-row: span 2; }
+  .hi-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px; opacity: 0.35;
+    transition: transform 8s ease;
+  }
+  .hi:hover .hi-inner { transform: scale(1.06); }
+  .hi-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(10,22,40,0.55), transparent);
+  }
+  .hi:not(:first-child) .hi-overlay { background: linear-gradient(135deg, rgba(26,58,107,0.3), transparent); }
+  .c1 { background: linear-gradient(135deg, #0f2447, #1a3a6b); }
+  .c2 { background: linear-gradient(135deg, #1e3a5f, #112240); }
+  .c3 { background: linear-gradient(135deg, #243b55, #141e30); }
+
+  /* SECTIONS */
+  section { padding: 80px 5%; }
+  .section-label {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--azul-claro); margin-bottom: 12px;
+    padding: 5px 14px; background: rgba(37,99,235,0.12);
+    border-radius: 50px; border: 1px solid rgba(96,165,250,0.2);
+  }
+  .section-title {
+    font-size: clamp(26px, 4vw, 44px); font-weight: 800;
+    line-height: 1.15; margin-bottom: 16px; letter-spacing: -0.5px;
+  }
+  .section-title em { color: var(--azul-claro); font-style: normal; }
+  .section-sub { font-size: 15px; color: var(--texto-claro); line-height: 1.75; max-width: 560px; }
+  .section-header { margin-bottom: 48px; }
+
+  /* SOBRE */
+  #sobre { background: var(--azul-royal); }
+  .sobre-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: center; }
+  .sobre-img-wrap {
+    position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4/5;
+    background: linear-gradient(135deg, #1e3a5f, #0a1f47);
+  }
+  .sobre-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 96px; opacity: 0.25;
+  }
+  .sobre-badge-float {
+    position: absolute; bottom: 24px; left: 24px;
+    background: rgba(10,22,40,0.9); border: 1px solid rgba(96,165,250,0.25);
+    border-radius: 14px; padding: 16px 20px; backdrop-filter: blur(8px);
+  }
+  .sobre-badge-float strong { display: block; font-size: 22px; font-weight: 800; color: var(--azul-claro); }
+  .sobre-badge-float span { font-size: 11px; color: var(--texto-claro); }
+  .sobre-text h2 { font-size: clamp(24px,3.5vw,36px); font-weight: 800; margin-bottom: 18px; line-height: 1.25; }
+  .sobre-text h2 em { color: var(--azul-claro); font-style: normal; }
+  .sobre-text p { color: var(--texto-claro); line-height: 1.8; margin-bottom: 18px; font-size: 15px; }
+  .valores { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+  .valor-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: rgba(10,22,40,0.4); border-radius: 10px; padding: 14px;
+    border: 1px solid rgba(96,165,250,0.1);
+  }
+  .valor-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .valor-item strong { display: block; font-size: 13px; font-weight: 700; }
+  .valor-item span { font-size: 12px; color: var(--texto-claro); }
+
+  /* SERVIÇOS */
+  #servicos { background: var(--azul-escuro); }
+  .servicos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .servico-card {
+    background: var(--azul-royal); border-radius: 18px; overflow: hidden;
+    border: 1px solid rgba(96,165,250,0.08);
+    transition: all 0.3s ease; cursor: default;
+  }
+  .servico-card:hover { transform: translateY(-7px); border-color: rgba(96,165,250,0.32); box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+  .servico-img {
+    height: 210px; overflow: hidden; position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .servico-img-ph { font-size: 80px; opacity: 0.28; transition: transform 0.5s; }
+  .servico-card:hover .servico-img-ph { transform: scale(1.08); }
+  .servico-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,58,107,0.85) 0%, transparent 55%); }
+  .servico-icon-float {
+    position: absolute; bottom: 16px; left: 18px;
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--azul-vivo);
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .servico-body { padding: 22px; }
+  .servico-body h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+  .servico-body p { font-size: 13px; color: var(--texto-claro); line-height: 1.72; margin-bottom: 16px; }
+  .servico-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11px; font-weight: 600;
+    background: rgba(37,99,235,0.15); color: var(--azul-claro);
+    border: 1px solid rgba(96,165,250,0.18);
+    padding: 4px 10px; border-radius: 50px;
+  }
+
+  /* PORTFÓLIO */
+  #portfolio { background: var(--azul-royal); }
+  .portfolio-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+  .filter-btn {
+    padding: 8px 18px; border-radius: 50px;
+    border: 1px solid rgba(96,165,250,0.2);
+    background: transparent; color: var(--texto-claro);
+    font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover { background: var(--azul-vivo); color: white; border-color: var(--azul-vivo); }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 210px; gap: 10px;
+  }
+  .portfolio-item {
+    border-radius: 14px; overflow: hidden; position: relative;
+    cursor: pointer; transition: opacity 0.35s, transform 0.35s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .portfolio-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .portfolio-item:nth-child(4) { grid-row: span 2; }
+  .pi-ph { font-size: 80px; opacity: 0.3; transition: transform 0.5s; }
+  .portfolio-item:hover .pi-ph { transform: scale(1.08); }
+  .po { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; background: linear-gradient(to top, rgba(10,22,40,0.88) 0%, transparent 55%); opacity: 0; transition: opacity 0.3s; }
+  .portfolio-item:hover .po { opacity: 1; }
+  .po h4 { font-size: 15px; font-weight: 700; }
+  .po span { font-size: 12px; color: var(--azul-claro); }
+  .p-c1 { background: linear-gradient(135deg, #0f2447, #1a3a6b); }
+  .p-c2 { background: linear-gradient(135deg, #2d1f0f, #3d2b1f); }
+  .p-c3 { background: linear-gradient(135deg, #1a1f2a, #242c3a); }
+  .p-c4 { background: linear-gradient(135deg, #0f2440, #1a3360); }
+  .p-c5 { background: linear-gradient(135deg, #1f2d0f, #2a3d14); }
+  .p-c6 { background: linear-gradient(135deg, #1a0f2a, #2a1a3d); }
+
+  /* DEPOIMENTOS */
+  #depoimentos { background: var(--azul-escuro); }
+  .depo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .depo-card {
+    background: var(--azul-royal); border-radius: 16px; padding: 28px;
+    border: 1px solid rgba(96,165,250,0.08); position: relative; overflow: hidden;
+  }
+  .depo-card::before {
+    content: '"'; position: absolute; top: 8px; right: 18px;
+    font-size: 80px; line-height: 1; color: rgba(96,165,250,0.1);
+    font-family: Georgia, serif; pointer-events: none;
+  }
+  .depo-stars { color: #fbbf24; font-size: 13px; margin-bottom: 14px; letter-spacing: 2px; }
+  .depo-card p { font-size: 14px; color: var(--texto-claro); line-height: 1.78; margin-bottom: 22px; font-style: italic; }
+  .depo-author { display: flex; align-items: center; gap: 12px; }
+  .depo-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul-vivo), var(--azul-claro));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px; flex-shrink: 0;
+  }
+  .depo-author-info strong { display: block; font-size: 14px; font-weight: 700; }
+  .depo-author-info span { font-size: 12px; color: var(--texto-claro); }
+
+  /* PROCESSO */
+  #processo { background: var(--azul-royal); }
+  .processo-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; position: relative; margin-top: 8px;
+  }
+  .processo-steps::before {
+    content: ''; position: absolute;
+    top: 35px; left: 12.5%; right: 12.5%;
+    height: 2px;
+    background: linear-gradient(to right, var(--azul-vivo), var(--azul-claro));
+    z-index: 0;
+  }
+  .passo { text-align: center; padding: 0 16px; }
+  .passo-num {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: var(--azul-vivo);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800;
+    margin: 0 auto 20px;
+    border: 4px solid var(--azul-royal);
+    position: relative; z-index: 1;
+    box-shadow: 0 0 0 6px rgba(37,99,235,0.2);
+  }
+  .passo h4 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .passo p { font-size: 13px; color: var(--texto-claro); line-height: 1.65; }
+
+  /* CONTACTO */
+  #contacto { background: var(--azul-escuro); }
+  .contacto-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .contacto-info h2 { font-size: clamp(24px,3.5vw,38px); font-weight: 800; margin-bottom: 16px; line-height: 1.22; }
+  .contacto-info h2 em { color: var(--azul-claro); font-style: normal; }
+  .contacto-info p { color: var(--texto-claro); line-height: 1.8; margin-bottom: 28px; font-size: 15px; }
+  .contacto-items { display: flex; flex-direction: column; gap: 14px; }
+  .contacto-item {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--azul-royal); border-radius: 12px; padding: 15px 18px;
+    border: 1px solid rgba(96,165,250,0.08);
+    text-decoration: none; color: inherit; transition: all 0.2s;
+  }
+  .contacto-item:hover { border-color: rgba(96,165,250,0.28); background: rgba(26,58,107,0.9); }
+  .c-icon { width: 42px; height: 42px; border-radius: 10px; background: rgba(37,99,235,0.2); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .c-text strong { display: block; font-size: 13px; font-weight: 700; }
+  .c-text span { font-size: 13px; color: var(--texto-claro); }
+  .contacto-form {
+    background: var(--azul-royal); border-radius: 20px; padding: 36px;
+    border: 1px solid rgba(96,165,250,0.08);
+  }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 11px; font-weight: 600; color: var(--texto-claro); margin-bottom: 8px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; background: rgba(10,22,40,0.65); border: 1px solid rgba(96,165,250,0.14);
+    border-radius: 10px; padding: 12px 16px;
+    color: white; font-family: 'Poppins', sans-serif; font-size: 14px;
+    outline: none; transition: border-color 0.2s;
+    -webkit-appearance: none; appearance: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--azul-vivo); }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(203,213,225,0.38); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group select option { background: #0a1628; }
+  .btn-submit {
+    width: 100%; padding: 15px; background: var(--azul-vivo); border: none; border-radius: 10px;
+    color: white; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: all 0.25s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-submit:hover { background: #1d4ed8; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(37,99,235,0.45); }
+
+  /* WA FLOAT */
+  .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 9999; display: flex; align-items: center; gap: 0; }
+  .wa-label {
+    background: rgba(10,22,40,0.95); color: white; font-size: 13px; font-weight: 600;
+    padding: 10px 16px; border-radius: 50px 0 0 50px;
+    border: 1px solid rgba(37,211,102,0.3); border-right: none;
+    opacity: 0; transform: translateX(10px); transition: all 0.3s;
+    pointer-events: none; white-space: nowrap; font-family: 'Poppins', sans-serif;
+  }
+  .wa-float:hover .wa-label { opacity: 1; transform: translateX(0); }
+  .wa-btn {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--whatsapp);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; transition: all 0.25s;
+    animation: waPulse 2.5s infinite;
+  }
+  .wa-btn:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.6) !important; }
+  @keyframes waPulse {
+    0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0.35); }
+    70% { box-shadow: 0 4px 20px rgba(37,211,102,0.4), 0 0 0 16px rgba(37,211,102,0); }
+  }
+  .wa-btn svg { width: 30px; height: 30px; fill: white; }
+
+  /* FOOTER */
+  footer { background: #050d1a; padding: 48px 5% 24px; border-top: 1px solid rgba(96,165,250,0.07); }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand p { font-size: 14px; color: var(--texto-claro); line-height: 1.75; margin-top: 14px; max-width: 280px; }
+  .footer-col h5 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--azul-claro); margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: var(--texto-claro); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(96,165,250,0.07); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--texto-claro); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    .hero-right { display: none; }
+    .hero-left { max-width: 100%; }
+    .sobre-grid { grid-template-columns: 1fr; }
+    .servicos-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .portfolio-item:nth-child(1) { grid-column: span 2; }
+    .portfolio-item:nth-child(4) { grid-row: auto; }
+    .depo-grid { grid-template-columns: 1fr; }
+    .processo-steps { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .processo-steps::before { display: none; }
+    .contacto-wrap { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    nav ul { display: none; }
+    .hamburger { display: flex; }
+  }
+  @media (max-width: 580px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-item:nth-child(1) { grid-column: auto; }
+    .processo-steps { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; }
+    .btn-primary, .btn-outline { justify-content: center; }
+    .valores { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    .hero-stats { flex-wrap: wrap; gap: 20px; }
+    .wa-float { bottom: 18px; right: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#inicio" class="logo">
+    <div class="logo-icon">JG</div>
+    <div class="logo-text">
+      <strong>João Construções</strong>
+      <span>Luanda · Angola</span>
+    </div>
+  </a>
+  <ul id="nav-menu">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#processo">Como Trabalhamos</a></li>
+    <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge">⚡ Disponível em Luanda & Arredores</div>
+    <h1>Construção<br>com <em>Excelência</em><br>& Confiança</h1>
+    <p>Serviços profissionais de construção civil, carpintaria e serralheria em Angola. Qualidade, pontualidade e atendimento personalizado em cada obra.</p>
+    <div class="hero-btns">
+      <a href="#contacto" class="btn-primary">📋 Pedir Orçamento Grátis</a>
+      <a href="#servicos" class="btn-outline">Ver Serviços →</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">10<em>+</em></div>
+        <div class="stat-label">Anos de Experiência</div>
+      </div>
+      <div>
+        <div class="stat-num">150<em>+</em></div>
+        <div class="stat-label">Obras Concluídas</div>
+      </div>
+      <div>
+        <div class="stat-num">98<em>%</em></div>
+        <div class="stat-label">Clientes Satisfeitos</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image mosaic right side -->
+  <div class="hero-right">
+    <div class="hi c1"><div class="hi-inner">🏗️</div><div class="hi-overlay"></div></div>
+    <div class="hi c2"><div class="hi-inner">🪵</div><div class="hi-overlay"></div></div>
+    <div class="hi c3"><div class="hi-inner">⚙️</div><div class="hi-overlay"></div></div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="reveal">
+  <div class="sobre-grid">
+    <div class="sobre-img-wrap">
+      <div class="sobre-img-placeholder">👷</div>
+      <div class="sobre-badge-float">
+        <strong>João Gaspar</strong>
+        <span>Fundador & Técnico Principal</span>
+      </div>
+    </div>
+    <div class="sobre-text">
+      <div class="section-label">Sobre Nós</div>
+      <h2>Construindo o <em>Futuro</em> de Angola com Qualidade</h2>
+      <p>Com mais de 10 anos de experiência no mercado angolano, João Gaspar é um profissional autónomo especializado em construção civil, carpintaria e serralheria — com um compromisso inabalável com a qualidade e a satisfação do cliente.</p>
+      <p>Cada projeto é tratado com dedicação única, desde pequenas reparações domésticas até grandes obras comerciais. Trabalhamos com materiais de qualidade e técnicas modernas, garantindo resultados que superam as expectativas.</p>
+      <div class="valores">
+        <div class="valor-item"><div class="valor-icon">🎯</div><div><strong>Precisão</strong><span>Trabalho detalhado e rigoroso</span></div></div>
+        <div class="valor-item"><div class="valor-icon">🤝</div><div><strong>Confiança</strong><span>Transparência em cada etapa</span></div></div>
+        <div class="valor-item"><div class="valor-icon">⚡</div><div><strong>Pontualidade</strong><span>Prazos sempre respeitados</span></div></div>
+        <div class="valor-item"><div class="valor-icon">🏆</div><div><strong>Qualidade</strong><span>Materiais premium garantidos</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="section-header reveal">
+    <div class="section-label">O Que Fazemos</div>
+    <h2 class="section-title">Serviços <em>Profissionais</em></h2>
+    <p class="section-sub">Soluções completas em construção com qualidade garantida e preços acessíveis para clientes em toda Angola.</p>
+  </div>
+  <div class="servicos-grid">
+    <div class="servico-card reveal">
+      <div class="servico-img p-c1">
+        <div class="servico-img-ph">🏗️</div>
+        <div class="servico-img-overlay"></div>
+        <div class="servico-icon-float">🏗️</div>
+      </div>
+      <div class="servico-body">
+        <h3>Construção Civil</h3>
+        <p>Construção e remodelação de moradias, apartamentos e espaços comerciais. Fundações sólidas e acabamentos impecáveis para estruturas duradouras.</p>
+        <div class="servico-tags">
+          <span class="tag">Alvenaria</span><span class="tag">Revestimentos</span><span class="tag">Fundações</span><span class="tag">Remodelações</span><span class="tag">Pinturas</span>
+        </div>
+      </div>
+    </div>
+    <div class="servico-card reveal" style="transition-delay:0.15s">
+      <div class="servico-img p-c2">
+        <div class="servico-img-ph">🪵</div>
+        <div class="servico-img-overlay"></div>
+        <div class="servico-icon-float">🪵</div>
+      </div>
+      <div class="servico-body">
+        <h3>Carpintaria</h3>
+        <p>Móveis sob medida, portas, janelas, tetos de madeira e acabamentos em madeira nobre. Arte e funcionalidade em cada peça produzida com maestria.</p>
+        <div class="servico-tags">
+          <span class="tag">Móveis Sob Medida</span><span class="tag">Portas & Janelas</span><span class="tag">Tetos</span><span class="tag">Deck</span><span class="tag">Ripados</span>
+        </div>
+      </div>
+    </div>
+    <div class="servico-card reveal" style="transition-delay:0.3s">
+      <div class="servico-img p-c3">
+        <div class="servico-img-ph">⚙️</div>
+        <div class="servico-img-overlay"></div>
+        <div class="servico-icon-float">⚙️</div>
+      </div>
+      <div class="servico-body">
+        <h3>Serralheria</h3>
+        <p>Estruturas metálicas, portões, grades de segurança, coberturas e escadas em ferro e aço. Resistência e elegância para a sua propriedade.</p>
+        <div class="servico-tags">
+          <span class="tag">Portões</span><span class="tag">Grades</span><span class="tag">Coberturas</span><span class="tag">Escadas</span><span class="tag">Estruturas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO -->
+<section id="portfolio">
+  <div class="section-header reveal">
+    <div class="section-label">Nosso Trabalho</div>
+    <h2 class="section-title">Portfólio de <em>Obras</em></h2>
+    <p class="section-sub">Projetos realizados com excelência em Luanda e arredores. Clique para ver detalhes.</p>
+  </div>
+  <div class="portfolio-filter reveal">
+    <button class="filter-btn active" onclick="filterPf('todos',this)">Todos</button>
+    <button class="filter-btn" onclick="filterPf('civil',this)">Construção Civil</button>
+    <button class="filter-btn" onclick="filterPf('carpintaria',this)">Carpintaria</button>
+    <button class="filter-btn" onclick="filterPf('serralheria',this)">Serralheria</button>
+  </div>
+  <div class="portfolio-grid reveal">
+    <div class="portfolio-item p-c1" data-cat="civil"><div class="pi-ph">🏠</div><div class="po"><h4>Moradia Luanda Norte</h4><span>Construção Civil</span></div></div>
+    <div class="portfolio-item p-c2" data-cat="carpintaria"><div class="pi-ph">🪵</div><div class="po"><h4>Cozinha Moderna</h4><span>Carpintaria</span></div></div>
+    <div class="portfolio-item p-c3" data-cat="serralheria"><div class="pi-ph">⚙️</div><div class="po"><h4>Portão Social</h4><span>Serralheria</span></div></div>
+    <div class="portfolio-item p-c4" data-cat="civil"><div class="pi-ph">🧱</div><div class="po"><h4>Remodelação Talatona</h4><span>Construção Civil</span></div></div>
+    <div class="portfolio-item p-c5" data-cat="carpintaria"><div class="pi-ph">🚪</div><div class="po"><h4>Suite Principal</h4><span>Carpintaria</span></div></div>
+    <div class="portfolio-item p-c6" data-cat="serralheria"><div class="pi-ph">🏗️</div><div class="po"><h4>Cobertura Metálica</h4><span>Serralheria</span></div></div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="section-header reveal" style="text-align:center">
+    <div class="section-label">Como Trabalhamos</div>
+    <h2 class="section-title">Processo <em>Simples</em> & Transparente</h2>
+    <p class="section-sub" style="margin:0 auto">Do primeiro contacto à entrega final, mantemos você informado em cada etapa.</p>
+  </div>
+  <div class="processo-steps reveal">
+    <div class="passo">
+      <div class="passo-num">1</div>
+      <h4>Contacto Inicial</h4>
+      <p>Entre em contacto via WhatsApp ou formulário. Resposta em menos de 2 horas.</p>
+    </div>
+    <div class="passo">
+      <div class="passo-num">2</div>
+      <h4>Visita & Avaliação</h4>
+      <p>Visita gratuita ao local para análise detalhada do projeto e necessidades.</p>
+    </div>
+    <div class="passo">
+      <div class="passo-num">3</div>
+      <h4>Orçamento Detalhado</h4>
+      <p>Orçamento transparente com materiais, mão-de-obra e prazo estimado.</p>
+    </div>
+    <div class="passo">
+      <div class="passo-num">4</div>
+      <h4>Execução & Entrega</h4>
+      <p>Obra executada com qualidade e entrega no prazo com garantia total.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos" style="background:var(--azul-escuro)">
+  <div class="section-header reveal">
+    <div class="section-label">Clientes</div>
+    <h2 class="section-title">O Que Dizem <em>Nossos Clientes</em></h2>
+  </div>
+  <div class="depo-grid">
+    <div class="depo-card reveal">
+      <div class="depo-stars">★★★★★</div>
+      <p>O João fez uma remodelação completa na minha casa em Talatona. Trabalho impecável, materiais de qualidade e entregou no prazo combinado. Muito profissional e atencioso!</p>
+      <div class="depo-author">
+        <div class="depo-avatar">AM</div>
+        <div class="depo-author-info"><strong>António Manuel</strong><span>Talatona, Luanda</span></div>
+      </div>
+    </div>
+    <div class="depo-card reveal" style="transition-delay:0.15s">
+      <div class="depo-stars">★★★★★</div>
+      <p>Mandei fazer portões e grades de segurança. A qualidade do ferro e o acabamento ficaram excelentes. Recomendo a qualquer pessoa que precise de serralheria em Luanda.</p>
+      <div class="depo-author">
+        <div class="depo-avatar">MS</div>
+        <div class="depo-author-info"><strong>Maria da Silva</strong><span>Viana, Luanda</span></div>
+      </div>
+    </div>
+    <div class="depo-card reveal" style="transition-delay:0.3s">
+      <div class="depo-stars">★★★★★</div>
+      <p>Mandei fazer móveis de cozinha sob medida. O resultado superou as expectativas! João dá sugestões que melhoram o projeto. Serviço premium a preço justo. Vale muito!</p>
+      <div class="depo-author">
+        <div class="depo-avatar">CR</div>
+        <div class="depo-author-info"><strong>Carlos Rodrigues</strong><span>Maianga, Luanda</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contacto-wrap">
+    <div class="contacto-info reveal">
+      <div class="section-label">Fale Connosco</div>
+      <h2>Pronto para <em>Transformar</em> o Seu Espaço?</h2>
+      <p>Entre em contacto hoje mesmo e receba um orçamento gratuito. Atendemos em Luanda e municípios adjacentes com rapidez e profissionalismo.</p>
+      <div class="contacto-items">
+        <a href="https://wa.me/244923000000" class="contacto-item" target="_blank">
+          <div class="c-icon">💬</div>
+          <div class="c-text"><strong>WhatsApp</strong><span>+244 923 000 000 — Resposta rápida</span></div>
+        </a>
+        <a href="tel:+244923000000" class="contacto-item">
+          <div class="c-icon">📞</div>
+          <div class="c-text"><strong>Telefone</strong><span>+244 923 000 000</span></div>
+        </a>
+        <div class="contacto-item">
+          <div class="c-icon">📍</div>
+          <div class="c-text"><strong>Localização</strong><span>Luanda, Angola — Cobertura em toda a cidade</span></div>
+        </div>
+        <div class="contacto-item">
+          <div class="c-icon">⏰</div>
+          <div class="c-text"><strong>Horário de Atendimento</strong><span>Segunda a Sábado: 07h00 — 18h00</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="contacto-form reveal" style="transition-delay:0.2s">
+      <h3 style="font-size:19px;font-weight:700;margin-bottom:24px;">Pedir Orçamento Gratuito</h3>
+      <div class="form-group">
+        <label>Nome Completo</label>
+        <input type="text" id="f-nome" placeholder="O seu nome">
+      </div>
+      <div class="form-group">
+        <label>Telefone / WhatsApp</label>
+        <input type="tel" id="f-tel" placeholder="+244 9XX XXX XXX">
+      </div>
+      <div class="form-group">
+        <label>Tipo de Serviço</label>
+        <select id="f-servico">
+          <option value="" disabled selected>Seleccionar serviço...</option>
+          <option>Construção Civil</option>
+          <option>Carpintaria</option>
+          <option>Serralheria</option>
+          <option>Múltiplos Serviços</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Localização da Obra</label>
+        <input type="text" id="f-local" placeholder="Bairro / Município em Luanda">
+      </div>
+      <div class="form-group">
+        <label>Descrição do Projeto</label>
+        <textarea id="f-desc" placeholder="Descreva o que precisa (dimensões, tipo de material, prazo desejado...)"></textarea>
+      </div>
+      <button class="btn-submit" onclick="enviarOrcamento()">
+        📋 Enviar Pedido de Orçamento
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo" style="text-decoration:none">
+        <div class="logo-icon">JG</div>
+        <div class="logo-text">
+          <strong>João Construções</strong>
+          <span>Luanda · Angola</span>
+        </div>
+      </div>
+      <p>Serviços profissionais de construção civil, carpintaria e serralheria em Angola com mais de 10 anos de experiência e excelência comprovada.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Serviços</h5>
+      <ul>
+        <li><a href="#servicos">Construção Civil</a></li>
+        <li><a href="#servicos">Carpintaria</a></li>
+        <li><a href="#servicos">Serralheria</a></li>
+        <li><a href="#portfolio">Portfólio</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Empresa</h5>
+      <ul>
+        <li><a href="#sobre">Sobre Nós</a></li>
+        <li><a href="#processo">Como Trabalhamos</a></li>
+        <li><a href="#depoimentos">Clientes</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <ul>
+        <li><a href="https://wa.me/244923000000" target="_blank">WhatsApp</a></li>
+        <li><a href="tel:+244923000000">+244 923 000 000</a></li>
+        <li><a href="#contacto">Luanda, Angola</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 João Construções · Todos os direitos reservados</span>
+    <span>Feito com ❤️ em Angola 🇦🇴</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP BUTTON -->
+<div class="wa-float">
+  <div class="wa-label">Fale Connosco agora!</div>
+  <a href="https://wa.me/244923000000?text=Olá%20João!%20Vi%20o%20seu%20site%20e%20gostaria%20de%20solicitar%20um%20orçamento." target="_blank" class="wa-btn" title="Contactar no WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+</div>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').style.background =
+    window.scrollY > 60 ? 'rgba(5,13,26,0.98)' : 'rgba(10,22,40,0.92)';
+});
+
+// Portfolio filter
+function filterPf(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.portfolio-item').forEach(item => {
+    const show = cat === 'todos' || item.dataset.cat === cat;
+    item.style.opacity = show ? '1' : '0.18';
+    item.style.transform = show ? '' : 'scale(0.94)';
+    item.style.transition = 'opacity 0.3s, transform 0.3s';
+  });
+}
+
+// Form → WhatsApp
+function enviarOrcamento() {
+  const nome = document.getElementById('f-nome').value.trim();
+  const tel = document.getElementById('f-tel').value.trim();
+  const servico = document.getElementById('f-servico').value;
+  const local = document.getElementById('f-local').value.trim();
+  const desc = document.getElementById('f-desc').value.trim();
+  if (!nome || !tel) { alert('Por favor preencha o nome e número de telefone.'); return; }
+  let msg = `Olá João! Vi o seu site e gostaria de solicitar um orçamento.\n\n`;
+  msg += `*Nome:* ${nome}\n*Telefone:* ${tel}\n`;
+  if (servico) msg += `*Serviço:* ${servico}\n`;
+  if (local) msg += `*Local da Obra:* ${local}\n`;
+  if (desc) msg += `*Descrição:* ${desc}`;
+  window.open('https://wa.me/244923000000?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// Mobile menu
+let menuOpen = false;
+function toggleMenu() {
+  const ul = document.getElementById('nav-menu');
+  menuOpen = !menuOpen;
+  if (menuOpen) {
+    Object.assign(ul.style, {
+      display: 'flex', flexDirection: 'column', position: 'fixed',
+      top: '70px', left: '0', right: '0', zIndex: '999',
+      background: 'rgba(5,13,26,0.98)', padding: '20px 5%', gap: '16px',
+      borderBottom: '1px solid rgba(96,165,250,0.1)'
+    });
+  } else {
+    ul.style.display = 'none';
+  }
+}
+document.querySelectorAll('#nav-menu a').forEach(a => {
+  a.addEventListener('click', () => { if (window.innerWidth <= 900) { menuOpen = false; document.getElementById('nav-menu').style.display = 'none'; } });
+});
+</script>
+</body>
+</html>
